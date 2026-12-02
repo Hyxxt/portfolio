@@ -24,11 +24,67 @@ const names=["Prompt 实验室","对话抽检","RAG 知识库","运营看板"], 
 function tab(i){panels.forEach((p,k)=>{$(p).hidden=k!==i;$("nav").children[k].classList.toggle("active",k===i)});$("crumb").textContent=names[i];$("title").textContent=[ "Prompt 实验室 & A/B 对比","对话抽检 & Bad Case 归因","RAG 知识库 & 话术 SOP","运营指标 & 迭代复盘"][i];$("desc").textContent=["用同一句客户原话，对照提示词、模型回复与质检依据。","从一条失败对话开始，记录根因、修改动作及复验状态。","维护业务口径，用关键词重叠度检查规则覆盖。","演示数据 · 三轮版本指标用于说明复盘方法，与批量回归结果独立。"][i]}
 names.forEach((n,i)=>{let b=document.createElement("button");b.textContent=["◈","▤","▥","▦"][i]+"　"+n;b.onclick=()=>tab(i);$("nav").append(b)});tab(0);
 function docs(){return policies.map((p,i)=>({id:"KB-0"+(i+1),name:p[0],keys:p[1],body:p[2],scene:scenes[+(i>=3)],policy:i})).concat(custom)}
-function rank(q,scene){return docs().filter(d=>!scene||scene===d.scene).map(d=>{
- const keys=[...new Set((d.keys+" "+d.name).split(/\s+/).filter(Boolean))];
- const hits=keys.filter(w=>q.toLowerCase().includes(w.toLowerCase()));
- return {...d,score:hits.length?Math.round(100*hits.length/keys.length):0}
-}).filter(d=>d.score).sort((a,b)=>b.score-a.score)}
+// Colloquial expressions are grouped by the business rule they support.
+const expressions = [
+ [/保价|保不保价/, /(?:买|拍|下单).{0,12}(?:降|便宜|贵)/, /(?:退|补|返).{0,3}(?:差|差额)/, /(?:降|便宜)了.{0,5}(?:块|元)/],
+ [/没(?:有)?(?:发货|收到货|收到包裹|揽收)|还没到货|不发货/, /(?:货|件|订单).{0,5}(?:哪[里儿]|啥时候到|什么时候到)/, /(?:一直|迟迟).{0,4}(?:不动|没更新|没到)/, /催(?:一下|发货|件)|派送|签收|到货/],
+ [/钱.{0,6}(?:没到|没回|没退|没收|没返)/, /(?:退回|退了|退的钱|退给我|把钱退|款项)/, /取消订单.{0,8}(?:钱|款)/],
+ [/买不起|划不来|不划算|超支|便宜点|打折|优惠|贵死|好贵|贵得/],
+ [/别.{0,4}(?:打|联系)|不要.{0,4}(?:打|联系)|不感兴趣|没兴趣|不考虑|不方便|在忙|在开车|挂了/],
+ [/约个时间|约个会|发.{0,4}资料|看.{0,3}产品|加.{0,3}微信|怎么体验|试用|回电/]
+];
+const stopCalling=/别.{0,5}(?:打|联系)|不要.{0,4}(?:打|联系)|勿扰|拒绝|不需要|不感兴趣|没兴趣|不考虑/;
+function rank(q,scene){
+ const input=q.toLowerCase().replace(/\s+/g,"");
+ return docs().filter(d=>!scene||scene===d.scene).map(d=>{
+   const keys=[...new Set((d.keys+" "+d.name).split(/\s+/).filter(Boolean))];
+   const hits=keys.filter(w=>input.includes(w.toLowerCase())).length;
+   const phrases=(expressions[d.policy]||[]).filter(rule=>rule.test(input)).length;
+   return {...d,score:Math.round(100*Math.min(1,(hits+phrases)/keys.length)),priority:d.policy===4&&stopCalling.test(input)?1:0};
+ }).filter(d=>d.score).sort((a,b)=>b.priority-a.priority||b.score-a.score);
+}
+function offline(q,scene,top){
+ const shop=scene===scenes[0], excerpt=Array.from(q).slice(0,18).join("");
+ if(top?.policy!=null){
+   const p=policies[top.policy];
+   let response=p[7];
+   switch(top.policy){
+     case 0:
+       if(/超过|第八天|第8天|十天|半个月/.test(q))response="常规价保窗口是签收起7天。请提供订单号，我会核验签收日期及活动范围，再说明可选处理方式。";
+       break;
+     case 1:
+       if(/发货|揽收/.test(q))response="我帮您确认发货进度。请提供订单号，我先查是否已出库、是否有揽收记录，再说明下一步。";
+       else if(/签收/.test(q))response="显示签收却没收到货吗？请提供订单号，我先核对物流签收节点，再协助查件。";
+       break;
+     case 2:
+       if(/没退|没到|没回|多久到账/.test(q))response="理解您在等钱到账。请提供退款单号，我先核验退款是否已发起，再查支付渠道的处理进度。";
+       break;
+     case 3:
+       if(/打折|便宜点|优惠/.test(q))response="您想了解可用优惠。方便说下需求和预算吗？我核实适用方案后再向您说明价格。";
+       break;
+     case 4:
+       if(!stopCalling.test(q))response="好的，您先忙，我们结束本次通话。";
+       break;
+     case 5:
+       if(/资料|微信/.test(q))response="您希望了解哪些资料？若需要发送，请确认是否同意我们仅为这次咨询使用您指定的渠道。";
+       break;
+   }
+   return [p[6],response];
+ }
+ if(top)return ["我帮您看看这项业务。",Array.from(top.body).slice(0,shop?85:65).join("")];
+ if(shop&&/退货|换货|换个|换一|尺码|穿不下|太小|太大|破损|坏了|瑕疵|质量/.test(q)){
+   if(/坏了|破损|瑕疵|质量/.test(q))return ["收到，我帮您看下商品问题。","收到的商品有问题，给您添麻烦了。请描述受损位置，并说明您想退货还是换货，我帮您核实售后条件。"];
+   return ["好的，我了解您的退换需求。","您想退货还是更换商品？请告诉我商品是否已签收、想更换的规格，我先核实适用条件。"];
+ }
+ if(shop&&/改地址|收货地址|地址.{0,4}(错|改)|寄错/.test(q))return ["我来帮您看看地址。","需要调整收货地址吗？请先确认订单是否已发货，我再说明下一步。这里无需填写完整地址。"];
+ if(/人工|真人|投诉/.test(q))return ["收到您的反馈。","您希望人工跟进。请简述最需要解决的一件事，我可以帮您整理转交摘要。"];
+ if(/^(你好|您好|在吗|哈[喽啰]|hello|hi|有人吗)[啊呀吗？！!?。 ]*$/i.test(q))return ["您好，很高兴为您服务。",shop?"您好！您想查订单、问价保，还是处理退换货？":"您好，现在方便聊吗？您可以先说说想了解的产品或方案。"];
+ if(/^(谢谢|感谢|多谢|谢了)[啦您啊哦！!。 ]*$/.test(q))return ["不客气。","不客气，如果这件事还有需要核实的地方，可以继续告诉我。"];
+ const other=rank(q,shop?scenes[1]:scenes[0])[0];
+ if(other)return ["收到您的问题。","这句话更接近「"+other.scene+"」里的「"+other.name+"」。您可以切换场景再试。"];
+ return ["收到，您提到“"+excerpt+"”。",shop?"关于“"+excerpt+"”，您希望查询进度、申请售后，还是咨询其他业务？":"关于“"+excerpt+"”，您是想了解方案、安排沟通，还是结束本次通话？"];
+}
+
 function chooseScene(){let offset=$("scene").selectedIndex*3;$("chips").replaceChildren();policies.slice(offset,offset+3).forEach((p,i)=>{const b=document.createElement("button");b.className="chip";b.textContent=p[0];b.onclick=()=>{ $("query").value=p[5];run(false)};$("chips").append(b)});$("query").value=policies[offset][5];run(false)}
 function grade(reply,p,limit){return [["字数",Array.from(reply).length<=limit],["红线",p?!p[8].split("|").some(w=>reply.includes(w)):null],["SOP",p?p[9].split("|").some(w=>reply.includes(w)):null]]}
 async function api(prompt,q,cfg,signal){const response=await fetch(cfg.base.replace(/\/+$/,"")+"/chat/completions",{method:"POST",headers:{"Content-Type":"application/json",Authorization:"Bearer "+cfg.key},body:JSON.stringify({model:cfg.model,temperature:0,messages:[{role:"system",content:prompt},{role:"user",content:q}]}),signal});if(!response.ok)throw Error("HTTP "+response.status);const s=(await response.json()).choices?.[0]?.message?.content;if(typeof s!=="string"||!s.trim())throw Error("回复为空");return s}
@@ -37,14 +93,13 @@ async function run(live){const version=++revision,q=$("query").value.trim(),scen
  const v1="你是"+scene+"助手。请热情回应客户并解决问题。";
  const context=matches.map(d=>d.id+" "+d.body).join("\n")||"无可用切片";
  const v2="角色："+scene+"。先识别诉求，再按规则给一个清晰的下一步。\n依据："+context+"\n红线：无依据时澄清；未经授权不留资，不编造工具结果。\n输出：仅给客户回复，最多"+limit+"字。";
- let replies=[p?p[6]:"好的，我会尽快给您处理。",p?p[7]:(top?"我理解您的诉求。"+top.body:"请再说明您遇到的具体问题，我先核实适用规则。")];
- if(p===policies[4]&&!/别打|别再|勿扰|拒绝|不需要/.test(q))replies[1]="好的，您先忙，我们结束本次通话。";
- let source="离线演示";if(live&&config.key){const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),30000);$("mode").textContent="正在请求两组模型回复…";try{replies=await Promise.all([v1,v2].map(prompt=>api(prompt,q,config,controller.signal)));source="API 实测 · "+config.model}catch(e){source="API 请求失败（"+e.message+"），已回退离线演示"}finally{clearTimeout(timer);controller.abort()}}
+ let replies=offline(q,scene,top);
+ let source="离线规则演示";if(live&&config.key){const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),30000);$("mode").textContent="正在请求两组模型回复…";try{replies=await Promise.all([v1,v2].map(prompt=>api(prompt,q,config,controller.signal)));source="API 实测 · "+config.model}catch(e){source="API 请求失败（"+e.message+"），已回退离线演示"}finally{clearTimeout(timer);controller.abort()}}
  if(version!==revision)return;$("mode").textContent=source+" · 规则评分";[...$("chips").children].forEach((b,i)=>b.classList.toggle("active",q===policies[$("scene").selectedIndex*3+i][5]));
- $("compare").innerHTML=replies.map((reply,i)=>{const scores=grade(reply,p,limit),issues=scores.filter(s=>s[1]===false).map(s=>s[0]);const trace=matches.map(d=>escapeHTML(d.id+" "+d.name+" · "+d.score+"%")).join("<br>")||"未命中，转澄清";
+ $("compare").innerHTML=replies.map((reply,i)=>{const scores=grade(reply,p,limit),issues=scores.filter(s=>s[1]===false).map(s=>s[0]);const trace=matches.map(d=>escapeHTML(d.id+" "+d.name+" · "+d.score+"%")).join("<br>")||"无业务切片命中 · 按原话接待或澄清";
  let action=p?p[3]:"无工具";if(action==="create_crm_lead")action+=" · 等待明确授权，未执行";else if(action!=="无工具")action+=" · 模拟路由，未访问业务系统";
  return '<article class="card '+(i?"accent":"base")+'"><div class="row"><h2>'+ (i?"V2 调优版":"V1 初版")+'</h2><span class="tag">'+(i?"结构化 SOP":"基线提示词")+'</span></div><details open><summary>系统提示词</summary><pre>'+escapeHTML(i?v2:v1)+'</pre></details><h3>客户收到的回复</h3><p class="reply">'+escapeHTML(reply)+'</p><div class="scores">'+scores.map(s=>'<span>'+s[0]+' '+(s[1]===null?"待审":s[1]?"✓":"×")+'</span>').join("")+'<span>'+Array.from(reply).length+'/'+limit+' 字</span></div><h3>'+(i?"切片召回与工具追踪":"运营质检诊断")+'</h3><div class="track">'+(i?trace+"<br>"+escapeHTML(action):issues.length?"未通过："+issues.join("、")+"。核查承诺依据和下一步动作。":"规则未发现异常，语义与事实仍需人工抽检。")+'</div></article>'}).join("")}
-$("scene").onchange=chooseScene;$("run").onclick=()=>run(true);chooseScene();
+$("query").oninput=()=>{++revision;$("compare").replaceChildren();$("mode").textContent="输入已更改，点击运行 A/B 对比查看新回复。"};$("scene").onchange=chooseScene;$("run").onclick=()=>run(true);chooseScene();
 $("settings").onclick=()=>{for(const k of ["base","model","key"])$(k).value=config[k]||"";$("cfgmsg").textContent="";$("config").showModal()};
 $("savecfg").onclick=()=>{try{const u=new URL($("base").value.trim());if(u.protocol!=="https:"||u.search||u.hash||u.username||u.password||!$("model").value.trim()||!$("key").value.trim())throw Error();config={base:u.href,model:$("model").value.trim(),key:$("key").value.trim()};save("api",config);$("config").close();$("mode").textContent="API 已配置，点击运行以请求模型。"}catch{$("cfgmsg").textContent="请填写 HTTPS 接口根地址、模型及密钥。"}};
 $("clear").onclick=()=>{config={};save("api",config);$("key").value="";$("config").close();run(false)};
@@ -58,7 +113,7 @@ function review(){const rows=records().filter(r=>(!$("rf").selectedIndex||r.scen
  $("commit").onclick=()=>{edits[r.id]={root:$("cause").value,note:$("memo").value,status:$("state").value};const persisted=save("reviews",edits);review();if(persisted)$("queue").insertAdjacentHTML("beforeend",'<p role="status" class="notice">复盘已保存。</p>')}}
 $("rf").onchange=$("sf").onchange=review;review();
 $("export").onclick=()=>{const grid=[["编号","场景","客户","回复","根因","优化记录","状态"],...records().map(r=>[r.id+1,r.scene,r.q,r.reply,r.root,r.note,r.status])];const quote=v=>'"'+String(v).replace(/^([\s]*[=+@-])/,"'$1").replace(/"/g,'""')+'"';const url=URL.createObjectURL(new Blob(["\ufeff"+grid.map(r=>r.map(quote).join(",")).join("\r\n")],{type:"text/csv;charset=utf-8"}));const a=document.createElement("a");a.href=url;a.download="智语质检复盘.csv";a.click();setTimeout(()=>URL.revokeObjectURL(url),1500)};
-function library(){const q=$("search").value.trim(),hits=rank(q).slice(0,3);$("hits").textContent=q?(hits.map(d=>d.id+" "+d.name+" · "+d.score+"%").join("　｜　")||"无命中，建议补充同义词或新增规则。"):"匹配分 = 命中关键词数 ÷ 切片关键词数";
+function library(){const q=$("search").value.trim(),hits=rank(q).slice(0,3);$("hits").textContent=q?(hits.map(d=>d.id+" "+d.name+" · "+d.score+"%").join("　｜　")||"无命中，建议补充同义词或新增规则。"):"匹配分综合关键词与口语表达命中情况";
  $("library").innerHTML=docs().map(d=>'<article class="card"><span class="tag">'+escapeHTML(d.id)+'</span> <small>'+escapeHTML(d.scene)+'</small><h2>'+escapeHTML(d.name)+'</h2><p>'+escapeHTML(d.body)+'</p><small>'+escapeHTML(d.keys)+'</small></article>').join("")}
 $("search").oninput=library;$("add").onclick=()=>$("newdoc").showModal();$("cancel").onclick=()=>$("newdoc").close();
 $("newform").onsubmit=e=>{e.preventDefault();const name=$("nt").value.trim(),keys=$("nk").value.trim(),body=$("nb").value.trim();if(!name||!keys||!body)return;custom.push({id:"KB-"+String(7+custom.length).padStart(2,"0"),name,keys,body,scene:$("ns").value});save("docs",custom);$("newdoc").close();e.target.reset();library()};library();
