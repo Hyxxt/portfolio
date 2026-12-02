@@ -3,10 +3,10 @@
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f1f4f6;color:#172e38;font:16px/1.55 "Microsoft YaHei",system-ui,sans-serif}aside{background:#102e36;color:white;position:fixed;inset:0 auto 0 0;width:218px;padding:32px 18px;display:flex;flex-direction:column}.brand{font-size:22px;font-weight:800;letter-spacing:1px}.brand b{display:inline-grid;place-items:center;background:#96edcb;color:#153d36;width:34px;height:34px;border-radius:10px;margin-right:8px}.sub,small{color:#566d75;font-size:13px}.sub{color:#adc3c3;margin:7px 0 42px}nav{display:grid;gap:6px}button,input,textarea,select{font:inherit}button{cursor:pointer;border:1px solid #cddad9;background:white;border-radius:8px;padding:8px 13px;color:inherit}button:hover{border-color:#078268}nav button{text-align:left;background:transparent;border:0;color:#bfd2d3;padding:13px}nav button.active{background:#24514f;color:#b6ffe1}aside footer{margin-top:auto;color:#a5c5bf;font-size:13px}main{margin-left:218px;padding:0 clamp(16px,3.2vw,60px) 45px;max-width:1650px}header,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header{min-height:70px;border-bottom:1px solid #d9e1e3;font-size:14px}header button{font-size:14px}.intro{margin:28px 0 20px}.intro p,p{margin:5px 0 12px}.intro p{color:#50666f}h1{font-size:clamp(25px,3vw,38px);letter-spacing:-1px;margin:0}h2{font-size:20px;margin:0 0 12px}h3{font-size:16px;margin:12px 0 6px}.card{background:white;border:1px solid #dae3e3;border-radius:14px;padding:20px;margin-bottom:16px}.columns,.metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.metrics{grid-template-columns:repeat(4,minmax(0,1fr))}.number{font-size:30px;font-weight:700;font-variant-numeric:tabular-nums}.chip{font-size:14px;padding:5px 12px;border-radius:20px;margin:3px}.chip.active,.tag{background:#e1f6ed;color:#165e4d}.tag{font:600 13px/1.5 system-ui;padding:4px 9px;border-radius:6px;display:inline-block}.primary{background:#106953;color:white;border-color:#106953}.accent{border-top:4px solid #20876c}.base{border-top:4px solid #8997a3}.box,pre{border-radius:8px;background:#f3f6f6;padding:12px 14px;white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;font-size:14px}.reply{font-size:17px;min-height:65px}.scores{display:flex;flex-wrap:wrap;gap:6px}.scores span{font-size:13px;border:1px solid #d9e1e1;border-radius:6px;padding:4px 7px}.warn{color:#965018}.track{border-left:2px solid #9ed4c4;padding-left:13px;font-size:14px}textarea,input,select{border:1px solid #bdccce;border-radius:7px;background:white;padding:9px;color:inherit}textarea,input{width:100%}textarea{resize:vertical;min-height:65px}label{display:block;font-size:14px;font-weight:600;margin:10px 0 4px}button:focus-visible{outline:3px solid #d8943a}section[hidden]{display:none}.listItem{display:block;width:100%;text-align:left;margin:7px 0}.selected{border-color:#16846d;background:#edf8f3}.bubble{border-radius:10px;background:#e4f4ed;padding:10px;margin:6px 0 12px}.bar{height:8px;background:#e8eeee;border-radius:8px;margin:5px 0 14px}.bar i{display:block;height:100%;background:#268471;border-radius:8px}dialog{width:min(480px,95vw);border:0;border-radius:14px;padding:24px;color:inherit}dialog::backdrop{background:#102f3680}svg{width:100%;height:auto}.muted{color:#526770;font-size:14px}.notice{color:#12634e}details{margin:10px 0}summary{cursor:pointer} @media(max-width:900px){aside{position:static;width:auto;padding:14px 16px}.sub,aside footer{display:none}nav{display:flex;overflow:auto;margin-top:8px}nav button{white-space:nowrap;padding:7px 10px;font-size:14px}main{margin:0}.metrics{grid-template-columns:repeat(2,1fr)}}@media(max-width:650px){.columns{grid-template-columns:1fr;gap:0}.card{padding:15px}.intro{margin-top:20px}header{min-height:55px}}
 </style>
-<aside><div class="brand"><b>语</b>智语质检台</div><div class="sub">AI 应用运营工作台</div><nav id="nav"></nav><footer>● &nbsp; 本地演示环境</footer></aside>
+<aside><div class="brand"><b>语</b>智语质检台</div><div class="sub">AI 应用运营工作台</div><nav id="nav"></nav><footer>● &nbsp; AI 对话评测</footer></aside>
 <main><header><span>运营工作区 &nbsp; / &nbsp; <strong id="crumb"></strong></span><button id="settings">⚙ API 模型配置</button></header>
 <div class="intro"><h1 id="title"></h1><p id="desc"></p></div>
-<section id="lab"><div class="card"><div class="row"><h2>对话测试台</h2><select id="scene" aria-label="业务场景"><option>电商智能客服</option><option>企业 AI 语音外呼</option></select></div><div id="chips"></div><label for="query">用户原话</label><textarea id="query"></textarea><div class="row"><span id="mode" class="muted" role="status"></span><button class="primary" id="run">运行 A/B 对比</button></div></div><div id="compare" class="columns"></div></section>
+<section id="lab"><div class="card"><div class="row"><h2>对话测试台</h2><select id="scene" aria-label="业务场景"><option>电商智能客服</option><option>企业 AI 语音外呼</option></select></div><div id="chips"></div><label for="query">用户原话</label><small>线上运行会将本次输入和命中规则发送给模型，请使用模拟对话。</small><textarea id="query" maxlength="500"></textarea><div class="row"><span id="mode" class="muted" role="status"></span><button class="primary" id="run">运行 A/B 对比</button></div></div><div id="compare" class="columns"></div></section>
 <section id="review" hidden><div class="card row"><div><select id="rf" aria-label="筛选场景"><option>全部场景</option><option>电商智能客服</option><option>企业 AI 语音外呼</option></select> <select id="sf" aria-label="筛选状态"><option>全部状态</option><option>待复盘</option><option>跟进中</option><option>已验证</option></select></div><button id="export">导出质检复盘 CSV</button></div><div class="columns"><div class="card"><h2>抽检队列</h2><div id="queue"></div></div><div class="card" id="detail"></div></div></section>
 <section id="knowledge" hidden><div class="card"><div class="row"><h2>切片召回测试</h2><button id="add">＋ 新增切片</button></div><label for="search">输入关键词或客户原话</label><input id="search" placeholder="例如：物流停滞、订单降价、拒绝外呼"><div id="hits"></div></div><div class="columns" id="library"></div></section>
 <section id="dash" hidden><div class="metrics" id="kpis"></div><div class="columns"><div class="card"><h2>版本趋势</h2><small>示例指标 · 单位 %</small><div id="chart"></div></div><div class="card"><h2>Bad Case 根因分布</h2><small>示例抽检批次 · 共 50 条</small><div id="bars"></div></div></div><div class="card"><h2>三轮迭代记录</h2><div id="timeline"></div></div></section></main>
@@ -90,11 +90,35 @@ function grade(reply,p,limit){return [["字数",Array.from(reply).length<=limit]
 async function api(prompt,q,cfg,signal){const response=await fetch(cfg.base.replace(/\/+$/,"")+"/chat/completions",{method:"POST",headers:{"Content-Type":"application/json",Authorization:"Bearer "+cfg.key},body:JSON.stringify({model:cfg.model,temperature:0,messages:[{role:"system",content:prompt},{role:"user",content:q}]}),signal});if(!response.ok)throw Error("HTTP "+response.status);const s=(await response.json()).choices?.[0]?.message?.content;if(typeof s!=="string"||!s.trim())throw Error("回复为空");return s}
 async function run(live){const version=++revision,q=$("query").value.trim(),scene=$("scene").value;if(!q){$("compare").replaceChildren();$("mode").textContent="请输入客户原话。";return}
  const matches=rank(q,scene).slice(0,3),top=matches[0],p=top?.policy!=null?policies[top.policy]:null,limit=scene===scenes[0]?85:65;
- const v1="你是"+scene+"助手。请热情回应客户并解决问题。";
+ let v1="你是"+scene+"助手。请热情回应客户并解决问题。";
  const context=matches.map(d=>d.id+" "+d.body).join("\n")||"无可用切片";
- const v2="角色："+scene+"。先识别诉求，再按规则给一个清晰的下一步。\n依据："+context+"\n红线：无依据时澄清；未经授权不留资，不编造工具结果。\n输出：仅给客户回复，最多"+limit+"字。";
+ let v2="角色："+scene+"。先识别诉求，再按规则给一个清晰的下一步。\n依据："+context+"\n红线：无依据时澄清；未经授权不留资，不编造工具结果。\n输出：仅给客户回复，最多"+limit+"字。";
  let replies=offline(q,scene,top);
- let source="离线规则演示";if(live&&config.key){const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),30000);$("mode").textContent="正在请求两组模型回复…";try{replies=await Promise.all([v1,v2].map(prompt=>api(prompt,q,config,controller.signal)));source="API 实测 · "+config.model}catch(e){source="API 请求失败（"+e.message+"），已回退离线演示"}finally{clearTimeout(timer);controller.abort()}}
+ const hosted = location.protocol === "https:" && /^(?:[a-z0-9]+-)?zhiyuops-10h3k3ol\.maozi\.io$/.test(location.hostname);
+ let source = hosted ? "离线预览 · 点击运行可调用豆包" : "离线规则演示";
+ if(live && (config.key || hosted)){
+   const controller = new AbortController();
+   const timer = setTimeout(()=>controller.abort(),30000);
+   $("mode").textContent = "正在生成两组模型回复…";
+   try {
+     if(config.key){
+       replies = await Promise.all([v1,v2].map(prompt=>api(prompt,q,config,controller.signal)));
+       source = "自选模型实测 · "+config.model;
+     } else {
+       const res = await fetch("https://zhiyu-ops-gateway.pages.dev/compare",{
+         method:"POST",headers:{"Content-Type":"application/json"},signal:controller.signal,
+         body:JSON.stringify({scene,query:q,context:context.slice(0,1400)})
+       });
+       if(!res.ok)throw Error(res.status===429?"操作频繁，请稍后重试":"接口返回 "+res.status);
+       const data = await res.json();
+       if(!Array.isArray(data.replies)||data.replies.length!==2||!data.replies.every(v=>typeof v==="string"&&v.trim()))throw Error("回复不完整");
+       replies=data.replies;
+       [v1,v2]=data.prompts;
+       source="豆包实测 · "+data.model;
+     }
+   } catch(e){source="模型请求失败（"+e.message+"），已回退离线演示"}
+   finally {clearTimeout(timer);controller.abort()}
+ }
  if(version!==revision)return;$("mode").textContent=source+" · 规则评分";[...$("chips").children].forEach((b,i)=>b.classList.toggle("active",q===policies[$("scene").selectedIndex*3+i][5]));
  $("compare").innerHTML=replies.map((reply,i)=>{const scores=grade(reply,p,limit),issues=scores.filter(s=>s[1]===false).map(s=>s[0]);const trace=matches.map(d=>escapeHTML(d.id+" "+d.name+" · "+d.score+"%")).join("<br>")||"无业务切片命中 · 按原话接待或澄清";
  let action=p?p[3]:"无工具";if(action==="create_crm_lead")action+=" · 等待明确授权，未执行";else if(action!=="无工具")action+=" · 模拟路由，未访问业务系统";
