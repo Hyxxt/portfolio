@@ -115,8 +115,6 @@
   .nav a:hover::after{transform:scaleX(1)}
   .nav a.active{color:var(--navy);font-weight:600}
   .nav a.active::after{transform:scaleX(1)}
-  .nav a.nav-service{color:var(--accent);font-weight:600}
-  .nav a.nav-service::after{background:var(--accent)}
   .print-btn{
     display:inline-flex;align-items:center;gap:7px;flex:0 0 auto;
     border:1px solid #d8d2c5;background:transparent;color:var(--navy);
@@ -456,12 +454,6 @@
     border-bottom:1px solid transparent;transition:color .2s,border-color .2s;
   }
   footer .top-link:hover{color:var(--navy);border-bottom-color:#c9bda8}
-  footer .foot-service{
-    font-size:11.5px;color:var(--accent);text-decoration:none;
-    border-bottom:1px solid rgba(150,102,28,.3);padding-bottom:1px;
-    transition:border-color .2s ease;
-  }
-  footer .foot-service:hover{border-color:var(--accent)}
 
   /* 回到顶部 */
   .to-top{
@@ -667,7 +659,6 @@
   .topbar .nav a{color:rgba(248,244,236,.72)}
   .topbar .nav a:hover,.topbar .nav a.active{color:#fff}
   .topbar .nav a::after{background:#d8b271}
-  .topbar .nav a.nav-service{color:#e6c689}
   .topbar .mono{background:#f8f4ec;color:#0d2135}
   .topbar .print-btn{border-color:rgba(248,244,236,.26);color:#f8f4ec}
   .topbar .print-btn:hover{background:rgba(255,255,255,.1);border-color:rgba(248,244,236,.5)}
@@ -677,7 +668,6 @@
   .topbar.scrolled .nav a{color:#5c6875}
   .topbar.scrolled .nav a:hover,.topbar.scrolled .nav a.active{color:#132e45}
   .topbar.scrolled .nav a::after{background:#132e45}
-  .topbar.scrolled .nav a.nav-service{color:#96661c}
   .topbar.scrolled .mono{background:#132e45;color:#fffdf9}
   .topbar.scrolled .print-btn{border-color:#d8d2c5;color:#132e45}
   .topbar.scrolled .print-btn:hover{background:#efebe2;border-color:#c9c0af}
@@ -1039,7 +1029,6 @@
       <a href="#other">其他项目</a>
       <a href="#scope">边界说明</a>
       <a href="#contact">联系</a>
-      <a class="nav-service" href="services.html">接单服务</a>
     </nav>
     <button class="print-btn" id="printBtn" type="button">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 8V3h10v5"/><rect x="4" y="8" width="16" height="8" rx="1.5"/><path d="M7 14h10v7H7z"/></svg>
@@ -1905,7 +1894,6 @@
 <footer class="wrap">
   <p>© <span id="year">2026</span> 黄佑雄 · 示例数据均为虚构或程序生成，不连接真实业务系统。</p>
   <p class="visit-count">静态页面 · 无后端 · 打开即看</p>
-  <a class="foot-service" href="services.html">AI 工具定制 · 接单中 →</a>
   <a class="top-link" href="#top">回到顶部 ↑</a>
 </footer>
 

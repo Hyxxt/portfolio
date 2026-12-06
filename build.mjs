@@ -5,7 +5,6 @@ import { join } from 'node:path';
 const files = [
   'index.html',
   '作品集.html',
-  'services.html',
   'case.css',
   'portfolio.css',
   'resume.pdf',
