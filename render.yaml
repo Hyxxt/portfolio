@@ -49,13 +49,3 @@ services:
       - key: PUBLIC_DEMO
         value: "1"
 
-  - type: web
-    name: qingyan-booking
-    runtime: python
-    plan: free
-    rootDir: apps/qingyan-booking
-    buildCommand: pip install -r requirements.txt
-    startCommand: python server.py
-    envVars:
-      - key: PYTHON_VERSION
-        value: 3.12.6
