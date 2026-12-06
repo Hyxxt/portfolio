@@ -1019,6 +1019,7 @@
   .trade-login p{font-size:14px;line-height:1.7;color:var(--body)}
   @media(max-width:820px){#tradepilot .card-inner{grid-template-columns:minmax(0,1fr);gap:1.2rem}}
 </style>
+<link rel="stylesheet" href="portfolio.css">
 <script>document.documentElement.classList.replace('no-js','js');</script>
 </head>
 <body>
@@ -1052,9 +1053,11 @@
   <section class="hero wrap" aria-labelledby="hero-title">
     <div class="hero-grid">
       <div class="hero-main">
-        <p class="eyebrow">PORTFOLIO · 2026</p>
+        <p class="eyebrow">HUANG YOUXIONG / PORTFOLIO 2026</p>
         <h1 id="hero-title">黄佑雄</h1>
         <p class="role">AI 全栈开发<i>·</i>RAG<i>·</i>流程自动化</p>
+        <p class="lead">我在广州做 AI 应用。把外贸询盘整理成报价，让知识库回答附上原文，让重复的表格工作自动完成。</p>
+        <div class="hero-actions"><a class="browse-work" href="#work">浏览精选项目 <span aria-hidden="true">↓</span></a><a href="resume.pdf" target="_blank" rel="noopener">查看简历 <span aria-hidden="true">↗</span></a></div>
         <ul class="contact" aria-label="联系方式">
           <li>
             <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6-5.4-6-10a6 6 0 1 1 12 0c0 4.6-6 10-6 10Z"/><circle cx="12" cy="11" r="2.2"/></svg>
@@ -1073,23 +1076,15 @@
             大专在读 · 2027.06 毕业
           </li>
         </ul>
-        <p class="lead">
-          做过 <b>32 个个人项目</b>，现在每个都能在作品集里点开：<b>11 个已部署的在线演示</b>、<b>8 个部署在 Render 的在线应用</b>（免费实例，首次打开约 1 分钟）、若干静态报告与交互原型，其余本地工具提供流程、测试或操作说明。
-          做法是同一条：<b>算钱的、判合格的环节交给代码，模型只负责听懂人话</b>；RAG 里把检索和引用留在代码侧，模型只基于给定片段回答。
-          因为判错一批货要退货赔钱——这种环节得有人担责，不能交给一个概率模型。
-        </p>
       </div>
-      <aside class="hero-aside" aria-label="最近更新">
-        <p class="aside-label">LATEST · 2026.12</p>
-        <ol class="aside-list">
-          <li><a href="#tradepilot"><span class="no" aria-hidden="true">↗</span><b>贸智销 · 外贸销售工作台</b><small>从客户询盘到合同收款与出运</small></a></li>
-          <li><a href="#gptproto-lite"><span class="no">新</span><b>GPTProto Lite</b><small>双语模型目录 · 图片工具 · 用量控制台</small></a></li>
-          <li><a href="#claims-case"><span class="no">01</span><b>理赔通 · 理赔 AI Agent</b><small>Function Calling · BM25 检索 · MCP Server</small></a></li>
-          <li><a href="#rag-case"><span class="no">02</span><b>RAG 知识库问答</b><small>中文 bigram · BM25 · 带引用回答</small></a></li>
-          <li><a href="#shanhe-case"><span class="no">03</span><b>山河行 · 旅游攻略</b><small>FastAPI · 39 城预算 · 编辑精选</small></a></li>
-          <li><a href="#bag-doctor-case"><span class="no">04</span><b>Bag Doctor</b><small>机器人日志体检 · TF 断段与时钟偏移</small></a></li>
-        </ol>
-        <p class="aside-foot">32 个作品 · 全部有入口<br>本页 2026.12 更新</p>
+      <aside class="hero-aside" aria-label="精选案例">
+        <a class="project-cover" href="#tradepilot">
+          <span class="cover-meta">精选案例 <span>/ 2026.12</span></span>
+          <strong lang="en">TradePilot</strong>
+          <span class="cover-title">贸智销 · 外贸销售工作台</span>
+          <span class="cover-screen"><img src="img/tradepilot-workspace.webp" width="1440" height="810" alt="工作台中的客户跟进队列" fetchpriority="high"></span>
+          <span class="cover-foot">从询盘、报价到收款与出运 <i aria-hidden="true">↗</i></span>
+        </a>
       </aside>
     </div>
     <div class="stats" role="list" aria-label="项目数据">
@@ -1099,6 +1094,7 @@
       <div class="stat" role="listitem"><b>39</b><span>项单元测试（质检）</span></div>
       <div class="stat" role="listitem"><b>10</b><span>项规则单测（广告）</span></div>
     </div>
+    <nav class="case-index" aria-label="项目速览"><span>项目速览</span><a href="#gptproto-lite">GPTProto Lite</a><a href="#claims-case">理赔通</a><a href="#rag-case">RAG 知识库</a><a href="#shanhe-case">山河行</a><a href="#bag-doctor-case">Bag Doctor</a></nav>
     <div class="toolbox" aria-label="页面项目中实际用到的工具">
       <span class="tb-label">TOOLBOX</span>
       <ul class="tb-list">

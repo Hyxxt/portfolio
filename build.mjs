@@ -7,6 +7,7 @@ const files = [
   '作品集.html',
   'services.html',
   'case.css',
+  'portfolio.css',
   'resume.pdf',
   'robots.txt',
   'sitemap.xml',
