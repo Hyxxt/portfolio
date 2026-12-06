@@ -1087,6 +1087,7 @@
         </a>
       </aside>
     </div>
+    <nav class="case-index" aria-label="优先推荐的作品"><span>代表作品</span><a href="#tradepilot">贸智销</a><a href="#hospital-case">医院后勤制度助手</a><a href="#claims-case">理赔通</a><a href="#bag-doctor-case">Bag Doctor</a><a href="#labelcare-case">LabelCare</a></nav>
     <div class="stats" role="list" aria-label="项目数据">
       <div class="stat" role="listitem"><b>32</b><span>个个人项目</span></div>
       <div class="stat" role="listitem"><b>19</b><span>个在线演示 · 含 1 私有</span></div>
@@ -1094,7 +1095,6 @@
       <div class="stat" role="listitem"><b>39</b><span>项单元测试（质检）</span></div>
       <div class="stat" role="listitem"><b>10</b><span>项规则单测（广告）</span></div>
     </div>
-    <nav class="case-index" aria-label="项目速览"><span>项目速览</span><a href="#gptproto-lite">GPTProto Lite</a><a href="#claims-case">理赔通</a><a href="#rag-case">RAG 知识库</a><a href="#shanhe-case">山河行</a><a href="#bag-doctor-case">Bag Doctor</a></nav>
     <div class="toolbox" aria-label="页面项目中实际用到的工具">
       <span class="tb-label">TOOLBOX</span>
       <ul class="tb-list">
@@ -1133,9 +1133,47 @@
       </div>
     </article>
 
-    <article class="card has-shot reveal" id="claims-case">
+    <article class="card has-shot reveal" id="hospital-case">
       <div class="card-head">
         <span class="idx" aria-hidden="true">01</span>
+        <h3>医院后勤制度助手</h3>
+        <span class="stack">FastAPI · PostgreSQL / pgvector · ONNX Runtime · BM25 + RRF · Docker / Helm · Prometheus</span>
+        <span class="when">2026.11 · 已上线</span>
+      </div>
+      <div class="card-inner">
+        <div>
+          <p class="desc">
+            面向后勤服务台的制度检索：查设备报修、物资采购、库房管理和设施巡检，回答附条款原文和来源，方便核对。后端是 FastAPI + PostgreSQL/pgvector，向量检索和 BM25 融合，支持岗位权限过滤；同时提供 Docker Compose 和 Helm 两套部署。
+          </p>
+          <ul class="pts">
+            <li>检索链路：BGE-Small-ZH ONNX 向量 + pgvector 余弦排序，与 BM25 做 RRF 融合；公开评测 Recall@3 混合 <b>12/12</b>，4 道范围外问题全部拒答。</li>
+            <li>部署与运维：Compose 和 Helm 双形态，配 healthz/readyz 探针、资源限制、PVC、NetworkPolicy；Prometheus 记录检索耗时与 P95，CI 实跑 Compose 与 Kubernetes 验收。</li>
+            <li>生成边界：vLLM 只接收排名最高的可访问条款，引用由应用回填条款 ID；超时、中断或资料不足时回退原文；CPU 压测报告记录并发 1 / 4 的首 token P95 与 token/s。</li>
+          </ul>
+          <div class="nums">
+            <span>Recall@3 混合 <b>12/12</b></span>
+            <span>范围外 <b>全部拒答</b></span>
+            <span>Compose + <b>Helm</b></span>
+          </div>
+          <p class="card-links"><a href="https://fde-hospital-ops.onrender.com" target="_blank" rel="noopener">在线演示</a><a href="https://github.com/Hyxxt/fde-hospital-ops" target="_blank" rel="noopener">源码</a></p>
+        </div>
+        <figure class="shot">
+          <button class="shot-open" type="button" aria-label="查看医院后勤制度助手大图">
+            <img src="img/fde-hospital.png" alt="医院后勤制度助手：制度检索首页、推荐问题和检索评测入口" width="1440" height="1000" style="aspect-ratio:auto;object-fit:contain">
+            <span class="shot-overlay" aria-hidden="true">
+              <span class="shot-pill">查看大图
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg>
+              </span>
+            </span>
+          </button>
+          <figcaption class="cap">制度检索首页；演示条款为虚构样本。</figcaption>
+        </figure>
+      </div>
+    </article>
+
+    <article class="card has-shot reveal" id="claims-case">
+      <div class="card-head">
+        <span class="idx" aria-hidden="true">02</span>
         <h3>理赔通 · 保险理赔 AI Agent</h3>
         <span class="stack">Next.js 16 · DeepSeek function calling · BM25 RAG · MCP Server</span>
         <span class="when">2026.11 · 已上线</span>
@@ -1172,9 +1210,85 @@
       </div>
     </article>
 
+    <article class="card has-shot reveal" id="bag-doctor-case">
+      <div class="card-head">
+        <span class="idx" aria-hidden="true">03</span>
+        <h3>Bag Doctor · 机器人日志体检</h3>
+        <span class="stack">原生 JavaScript · ROS1 bag · TF 分析 · Web Worker · LZ4 / BZ2</span>
+        <span class="when">2026.11 · 已上线</span>
+      </div>
+      <div class="card-inner">
+        <div>
+          <p class="desc">
+            在浏览器里体检 ROS1 V2.0 bag：话题记录频率、间隔、TF 动态边断段和 bag_time − header.stamp 偏移，可选正常基线对比；报告可导出 HTML 或 JSON。<b>原始数据不出电脑</b>，不需要上传或第三方运行依赖。
+          </p>
+          <ul class="pts">
+            <li>解析与性能：Worker + 分段 File 读取，支持未压缩、LZ4、BZ2 的 TF 提取；10 GiB 合成包详细分析 <b>831–957 ms</b>，800 MiB 包 325 ms，浏览器详细分析上限 1,000 万条。</li>
+            <li>定位能力：内置合成对比 596 ms，定位 <b>odom → base_link</b> 在 8.00–13.30 s 断段、当前偏移 180 ms vs 基线 40 ms，<b>/scan_tick</b> 频率 -21.7%。</li>
+            <li>验证与边界：<b>npm test 4/4</b>；用 Foxglove 的 example.bag / example-lz4.bag / example-bz2.bag 解码 2,689 条 TF 消息、3 条边、零跳过；10 GiB 级压缩现场包和 30 GB 文件还需独立压测。</li>
+          </ul>
+          <div class="nums">
+            <span>10 GiB 合成包 <b>831–957 ms</b></span>
+            <span>TF <b>2,689 / 2,689</b></span>
+            <span>解析回归 <b>4/4</b></span>
+          </div>
+          <p class="card-links"><a href="https://bag-doctor-desk.glacialbowl3.chatgpt.site/" target="_blank" rel="noopener">在线演示</a></p>
+        </div>
+        <figure class="shot">
+          <button class="shot-open" type="button" aria-label="查看 Bag Doctor 大图">
+            <img src="img/bag-doctor.png" alt="Bag Doctor 机器人日志体检：TF 断段、时间戳偏移和话题异常区间报告" width="1440" height="1200" style="aspect-ratio:auto;object-fit:contain">
+            <span class="shot-overlay" aria-hidden="true">
+              <span class="shot-pill">查看大图
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg>
+              </span>
+            </span>
+          </button>
+          <figcaption class="cap">合成对比示例：odom → base_link 断段 8.00–13.30 s，偏移 180 ms vs 基线 40 ms。</figcaption>
+        </figure>
+      </div>
+    </article>
+
+    <article class="card has-shot reveal" id="labelcare-case">
+      <div class="card-head">
+        <span class="idx" aria-hidden="true">04</span>
+        <h3>LabelCare · 门店售后排障工作台</h3>
+        <span class="stack">原生 JavaScript · 浏览器端 BGE · Qwen2.5-1.5B · llama.cpp · Node.js</span>
+        <span class="when">2026.11 · 已上线</span>
+      </div>
+      <div class="card-inner">
+        <div>
+          <p class="desc">
+            门店标签打印机售后排障：店员自然语言报障，助手追问设备型号和故障现象，按 5 条结构化手册给出带厂商出处的排查步骤；排查未解决时生成可编辑、可复制、可下载的工单草稿。
+          </p>
+          <ul class="pts">
+            <li>公网静态版在浏览器加载 BGE-small-zh-v1.5（约 24 MB）做语义匹配，模型加载期间自动降级规则排查；本地版接入 Qwen2.5-1.5B（llama.cpp）做条目选择。</li>
+            <li>模型只返回条目编号和证据句，应用校验型号、条目和引用后才展示；21 条模拟报障评测从单轮 V1 的 5/21 提升到多轮 V2 的 <b>21/21</b>。</li>
+            <li>工作流状态机负责型号约束、追问和转人工；<b>npm test</b> 覆盖离线工作流、引用校验和适配器边界，22/22 通过。</li>
+          </ul>
+          <div class="nums">
+            <span>报障评测 <b>21/21</b></span>
+            <span>边界测试 <b>22/22</b></span>
+            <span>浏览器端 <b>BGE</b></span>
+          </div>
+          <p class="card-links"><a href="https://labelcare-desk.glacialbowl3.chatgpt.site/" target="_blank" rel="noopener">在线演示</a></p>
+        </div>
+        <figure class="shot">
+          <button class="shot-open" type="button" aria-label="查看 LabelCare 大图">
+            <img src="img/labelcare.png" alt="LabelCare 门店售后排障工作台：排障对话、进度、转人工工单和浏览器模型状态" width="1440" height="1000" style="aspect-ratio:auto;object-fit:contain">
+            <span class="shot-overlay" aria-hidden="true">
+              <span class="shot-pill">查看大图
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg>
+              </span>
+            </span>
+          </button>
+          <figcaption class="cap">门店售后排障工作台；门店、报障与工单数据均为模拟。</figcaption>
+        </figure>
+      </div>
+    </article>
+
     <article class="card has-shot reveal" id="rag-case">
       <div class="card-head">
-        <span class="idx" aria-hidden="true">02</span>
+        <span class="idx" aria-hidden="true">05</span>
         <h3>RAG 知识库问答</h3>
         <span class="stack">Next.js 16 · TypeScript · DeepSeek · BM25 · SQLite / Turso · Render</span>
         <span class="when">2026.11 · 已上线</span>
@@ -1212,7 +1326,7 @@
 
     <article class="card has-shot reveal">
       <div class="card-head">
-        <span class="idx" aria-hidden="true">03</span>
+        <span class="idx" aria-hidden="true">06</span>
         <h3>AI 报价工作台</h3>
         <span class="stack">Next.js 16 · TypeScript · OpenAI 兼容 API · SQLite / Turso · Render</span>
         <span class="when">2026.11 · 已上线</span>
@@ -1250,7 +1364,7 @@
 
     <article class="card has-shot reveal">
       <div class="card-head">
-        <span class="idx" aria-hidden="true">04</span>
+        <span class="idx" aria-hidden="true">07</span>
         <h3>AI 求职作战台</h3>
         <span class="stack">Next.js 16 · TypeScript · OpenAI 兼容 API · SQLite / Turso</span>
         <span class="when">2026.11 · 已上线</span>
@@ -1288,7 +1402,7 @@
 
     <article class="card has-shot reveal">
       <div class="card-head">
-        <span class="idx" aria-hidden="true">05</span>
+        <span class="idx" aria-hidden="true">08</span>
         <h3>AI 订单跟进助手</h3>
         <span class="stack">Next.js 16 · TypeScript · OpenAI 兼容 API · SQLite / Turso</span>
         <span class="when">2026.11 · 已上线</span>
@@ -1320,120 +1434,6 @@
             </span>
           </button>
           <figcaption class="cap">3 项变更 + 1 个交期阻断 + 回复草稿；订单、客户、地址均为虚构。</figcaption>
-        </figure>
-      </div>
-    </article>
-
-    <article class="card has-shot reveal">
-      <div class="card-head">
-        <span class="idx" aria-hidden="true">06</span>
-        <h3>医院后勤制度助手</h3>
-        <span class="stack">FastAPI · PostgreSQL / pgvector · ONNX Runtime · BM25 + RRF · Docker / Helm · Prometheus</span>
-        <span class="when">2026.11 · 已上线</span>
-      </div>
-      <div class="card-inner">
-        <div>
-          <p class="desc">
-            面向后勤服务台的制度检索：查设备报修、物资采购、库房管理和设施巡检，回答附条款原文和来源，方便核对。后端是 FastAPI + PostgreSQL/pgvector，向量检索和 BM25 融合，支持岗位权限过滤；同时提供 Docker Compose 和 Helm 两套部署。
-          </p>
-          <ul class="pts">
-            <li>检索链路：BGE-Small-ZH ONNX 向量 + pgvector 余弦排序，与 BM25 做 RRF 融合；公开评测 Recall@3 混合 <b>12/12</b>，4 道范围外问题全部拒答。</li>
-            <li>部署与运维：Compose 和 Helm 双形态，配 healthz/readyz 探针、资源限制、PVC、NetworkPolicy；Prometheus 记录检索耗时与 P95，CI 实跑 Compose 与 Kubernetes 验收。</li>
-            <li>生成边界：vLLM 只接收排名最高的可访问条款，引用由应用回填条款 ID；超时、中断或资料不足时回退原文；CPU 压测报告记录并发 1 / 4 的首 token P95 与 token/s。</li>
-          </ul>
-          <div class="nums">
-            <span>Recall@3 混合 <b>12/12</b></span>
-            <span>范围外 <b>全部拒答</b></span>
-            <span>Compose + <b>Helm</b></span>
-          </div>
-          <p class="card-links"><a href="https://fde-hospital-ops.onrender.com" target="_blank" rel="noopener">在线演示</a><a href="https://github.com/Hyxxt/fde-hospital-ops" target="_blank" rel="noopener">源码</a></p>
-        </div>
-        <figure class="shot">
-          <button class="shot-open" type="button" aria-label="查看医院后勤制度助手大图">
-            <img src="img/fde-hospital.png" alt="医院后勤制度助手：制度检索首页、推荐问题和检索评测入口" width="1440" height="1000" style="aspect-ratio:auto;object-fit:contain">
-            <span class="shot-overlay" aria-hidden="true">
-              <span class="shot-pill">查看大图
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg>
-              </span>
-            </span>
-          </button>
-          <figcaption class="cap">制度检索首页；演示条款为虚构样本。</figcaption>
-        </figure>
-      </div>
-    </article>
-
-    <article class="card has-shot reveal">
-      <div class="card-head">
-        <span class="idx" aria-hidden="true">07</span>
-        <h3>LabelCare · 门店售后排障工作台</h3>
-        <span class="stack">原生 JavaScript · 浏览器端 BGE · Qwen2.5-1.5B · llama.cpp · Node.js</span>
-        <span class="when">2026.11 · 已上线</span>
-      </div>
-      <div class="card-inner">
-        <div>
-          <p class="desc">
-            门店标签打印机售后排障：店员自然语言报障，助手追问设备型号和故障现象，按 5 条结构化手册给出带厂商出处的排查步骤；排查未解决时生成可编辑、可复制、可下载的工单草稿。
-          </p>
-          <ul class="pts">
-            <li>公网静态版在浏览器加载 BGE-small-zh-v1.5（约 24 MB）做语义匹配，模型加载期间自动降级规则排查；本地版接入 Qwen2.5-1.5B（llama.cpp）做条目选择。</li>
-            <li>模型只返回条目编号和证据句，应用校验型号、条目和引用后才展示；21 条模拟报障评测从单轮 V1 的 5/21 提升到多轮 V2 的 <b>21/21</b>。</li>
-            <li>工作流状态机负责型号约束、追问和转人工；<b>npm test</b> 覆盖离线工作流、引用校验和适配器边界，22/22 通过。</li>
-          </ul>
-          <div class="nums">
-            <span>报障评测 <b>21/21</b></span>
-            <span>边界测试 <b>22/22</b></span>
-            <span>浏览器端 <b>BGE</b></span>
-          </div>
-          <p class="card-links"><a href="https://labelcare-desk.glacialbowl3.chatgpt.site/" target="_blank" rel="noopener">在线演示</a></p>
-        </div>
-        <figure class="shot">
-          <button class="shot-open" type="button" aria-label="查看 LabelCare 大图">
-            <img src="img/labelcare.png" alt="LabelCare 门店售后排障工作台：排障对话、进度、转人工工单和浏览器模型状态" width="1440" height="1000" style="aspect-ratio:auto;object-fit:contain">
-            <span class="shot-overlay" aria-hidden="true">
-              <span class="shot-pill">查看大图
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg>
-              </span>
-            </span>
-          </button>
-          <figcaption class="cap">门店售后排障工作台；门店、报障与工单数据均为模拟。</figcaption>
-        </figure>
-      </div>
-    </article>
-
-    <article class="card has-shot reveal" id="bag-doctor-case">
-      <div class="card-head">
-        <span class="idx" aria-hidden="true">08</span>
-        <h3>Bag Doctor · 机器人日志体检</h3>
-        <span class="stack">原生 JavaScript · ROS1 bag · TF 分析 · Web Worker · LZ4 / BZ2</span>
-        <span class="when">2026.11 · 已上线</span>
-      </div>
-      <div class="card-inner">
-        <div>
-          <p class="desc">
-            在浏览器里体检 ROS1 V2.0 bag：话题记录频率、间隔、TF 动态边断段和 bag_time − header.stamp 偏移，可选正常基线对比；报告可导出 HTML 或 JSON。<b>原始数据不出电脑</b>，不需要上传或第三方运行依赖。
-          </p>
-          <ul class="pts">
-            <li>解析与性能：Worker + 分段 File 读取，支持未压缩、LZ4、BZ2 的 TF 提取；10 GiB 合成包详细分析 <b>831–957 ms</b>，800 MiB 包 325 ms，浏览器详细分析上限 1,000 万条。</li>
-            <li>定位能力：内置合成对比 596 ms，定位 <b>odom → base_link</b> 在 8.00–13.30 s 断段、当前偏移 180 ms vs 基线 40 ms，<b>/scan_tick</b> 频率 -21.7%。</li>
-            <li>验证与边界：<b>npm test 4/4</b>；用 Foxglove 的 example.bag / example-lz4.bag / example-bz2.bag 解码 2,689 条 TF 消息、3 条边、零跳过；10 GiB 级压缩现场包和 30 GB 文件还需独立压测。</li>
-          </ul>
-          <div class="nums">
-            <span>10 GiB 合成包 <b>831–957 ms</b></span>
-            <span>TF <b>2,689 / 2,689</b></span>
-            <span>解析回归 <b>4/4</b></span>
-          </div>
-          <p class="card-links"><a href="https://bag-doctor-desk.glacialbowl3.chatgpt.site/" target="_blank" rel="noopener">在线演示</a></p>
-        </div>
-        <figure class="shot">
-          <button class="shot-open" type="button" aria-label="查看 Bag Doctor 大图">
-            <img src="img/bag-doctor.png" alt="Bag Doctor 机器人日志体检：TF 断段、时间戳偏移和话题异常区间报告" width="1440" height="1200" style="aspect-ratio:auto;object-fit:contain">
-            <span class="shot-overlay" aria-hidden="true">
-              <span class="shot-pill">查看大图
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg>
-              </span>
-            </span>
-          </button>
-          <figcaption class="cap">合成对比示例：odom → base_link 断段 8.00–13.30 s，偏移 180 ms vs 基线 40 ms。</figcaption>
         </figure>
       </div>
     </article>
