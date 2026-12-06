@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>黄佑雄 · AI 全栈开发作品集</title>
-<meta name="description" content="黄佑雄的项目作品集：31 个个人项目，18 个在线演示（含 1 个私有）。含 GPTProto Lite、AI 报价、RAG 知识库、AI 求职、订单跟进、理赔 Agent、医院后勤、LabelCare、Bag Doctor，以及跨境电商运营双工具（亚马逊搜索词体检、商品页改稿台团队版）、QMS、FluxOps、ParcelPilot、榕益多语言目录站等案例。算钱与判合格交给代码，模型只负责听懂人话。">
+<meta name="description" content="黄佑雄的项目作品集：32 个个人项目，19 个在线演示（含 1 个私有）。含贸智销外贸销售工作台、GPTProto Lite、AI 报价、RAG 知识库、AI 求职、订单跟进、理赔 Agent、医院后勤、LabelCare、Bag Doctor，以及跨境电商运营双工具（亚马逊搜索词体检、商品页改稿台团队版）、QMS、FluxOps、ParcelPilot、榕益多语言目录站等案例。算钱与判合格交给代码，模型只负责听懂人话。">
 <meta name="author" content="黄佑雄">
 <meta name="theme-color" content="#132e45">
 <meta property="og:type" content="website">
 <meta property="og:title" content="黄佑雄 · AI 全栈开发作品集">
-<meta property="og:description" content="31 个个人项目、18 个在线演示（含 1 个私有）：9 个 AI / 全栈项目、跨境电商广告复盘与商品页协作双工具、机器人日志体检、业务自动化与数据分析案例。金额与判定在代码里可复核。">
+<meta property="og:description" content="32 个个人项目、19 个在线演示（含 1 个私有）：10 个 AI / 全栈项目、跨境电商广告复盘与商品页协作双工具、机器人日志体检、业务自动化与数据分析案例。金额与判定在代码里可复核。">
 <meta property="og:url" content="https://huangyouxiong-10m3k3ol.maozi.io/">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:image" content="https://huangyouxiong-10m3k3ol.maozi.io/img/og.png">
@@ -1005,6 +1005,19 @@
     .stat span{color:#333!important}
     .hero .tb-list li{background:#fff!important;color:#333!important;border-color:#ccc!important}
   }
+  #tradepilot{border-top:3px solid var(--navy);scroll-margin-top:1.5rem}
+  #tradepilot .card-inner{grid-template-columns:minmax(0,.92fr) minmax(0,1.25fr);align-items:center}
+  #tradepilot .shot-open img{width:100%;height:auto;aspect-ratio:auto;object-fit:contain}
+  .trade-facts{display:grid;grid-template-columns:max-content 1fr;gap:.55rem 1rem;margin:1.1rem 0;color:var(--body);line-height:1.65}
+  .trade-facts dt{color:var(--navy);font-weight:650}
+  .trade-stack{font:12px/1.6 var(--mono);color:var(--muted)}
+  .trade-actions{display:flex;align-items:center;flex-wrap:wrap;gap:1.2rem;margin:1.2rem 0 .6rem}
+  .trade-actions a,.trade-login summary{font-size:14px;font-weight:600}
+  .trade-actions .trade-launch{display:inline-flex;padding:.7rem 1.1rem;border-radius:6px;background:var(--navy);color:white;text-decoration:none}
+  .trade-launch:hover{background:var(--navy-2)}
+  .trade-login summary{cursor:pointer;color:var(--body);width:fit-content;padding:.4rem 0}
+  .trade-login p{font-size:14px;line-height:1.7;color:var(--body)}
+  @media(max-width:820px){#tradepilot .card-inner{grid-template-columns:minmax(0,1fr);gap:1.2rem}}
 </style>
 <script>document.documentElement.classList.replace('no-js','js');</script>
 </head>
@@ -1061,26 +1074,27 @@
           </li>
         </ul>
         <p class="lead">
-          做过 <b>31 个个人项目</b>，现在每个都能在作品集里点开：<b>11 个已部署的在线演示</b>、<b>7 个部署在 Render 的在线应用</b>（免费实例，首次打开约 1 分钟）、若干静态报告与交互原型，其余本地工具提供流程、测试或操作说明。
+          做过 <b>32 个个人项目</b>，现在每个都能在作品集里点开：<b>11 个已部署的在线演示</b>、<b>8 个部署在 Render 的在线应用</b>（免费实例，首次打开约 1 分钟）、若干静态报告与交互原型，其余本地工具提供流程、测试或操作说明。
           做法是同一条：<b>算钱的、判合格的环节交给代码，模型只负责听懂人话</b>；RAG 里把检索和引用留在代码侧，模型只基于给定片段回答。
           因为判错一批货要退货赔钱——这种环节得有人担责，不能交给一个概率模型。
         </p>
       </div>
       <aside class="hero-aside" aria-label="最近更新">
-        <p class="aside-label">LATEST · 2026.11</p>
+        <p class="aside-label">LATEST · 2026.12</p>
         <ol class="aside-list">
+          <li><a href="#tradepilot"><span class="no" aria-hidden="true">↗</span><b>贸智销 · 外贸销售工作台</b><small>从客户询盘到合同收款与出运</small></a></li>
           <li><a href="#gptproto-lite"><span class="no">新</span><b>GPTProto Lite</b><small>双语模型目录 · 图片工具 · 用量控制台</small></a></li>
-          <li><a href="#work"><span class="no">01</span><b>理赔通 · 理赔 AI Agent</b><small>Function Calling · BM25 检索 · MCP Server</small></a></li>
-          <li><a href="#work"><span class="no">02</span><b>RAG 知识库问答</b><small>中文 bigram · BM25 · 带引用回答</small></a></li>
-          <li><a href="#work"><span class="no">03</span><b>山河行 · 旅游攻略</b><small>FastAPI · 39 城预算 · 编辑精选</small></a></li>
+          <li><a href="#claims-case"><span class="no">01</span><b>理赔通 · 理赔 AI Agent</b><small>Function Calling · BM25 检索 · MCP Server</small></a></li>
+          <li><a href="#rag-case"><span class="no">02</span><b>RAG 知识库问答</b><small>中文 bigram · BM25 · 带引用回答</small></a></li>
+          <li><a href="#shanhe-case"><span class="no">03</span><b>山河行 · 旅游攻略</b><small>FastAPI · 39 城预算 · 编辑精选</small></a></li>
           <li><a href="#bag-doctor-case"><span class="no">04</span><b>Bag Doctor</b><small>机器人日志体检 · TF 断段与时钟偏移</small></a></li>
         </ol>
-        <p class="aside-foot">31 个作品 · 全部有入口<br>本页 2026.11 更新</p>
+        <p class="aside-foot">32 个作品 · 全部有入口<br>本页 2026.12 更新</p>
       </aside>
     </div>
     <div class="stats" role="list" aria-label="项目数据">
-      <div class="stat" role="listitem"><b>31</b><span>个个人项目</span></div>
-      <div class="stat" role="listitem"><b>18</b><span>个在线演示 · 含 1 私有</span></div>
+      <div class="stat" role="listitem"><b>32</b><span>个个人项目</span></div>
+      <div class="stat" role="listitem"><b>19</b><span>个在线演示 · 含 1 私有</span></div>
       <div class="stat" role="listitem"><b>10/10</b><span>RAG 检索评测</span></div>
       <div class="stat" role="listitem"><b>39</b><span>项单元测试（质检）</span></div>
       <div class="stat" role="listitem"><b>10</b><span>项规则单测（广告）</span></div>
@@ -1106,10 +1120,24 @@
     <h2 class="sec" id="work-title">
       <span class="num">01</span><span class="sec-title">主项目</span><span class="en">SELECTED WORK</span>
     </h2>
-    <p class="sec-lead">十五个重点项目：一个机器人日志工具、一个电商运营演示、九个 AI / 全栈项目和四个自动化工具；个人项目与模拟数据均注明边界。</p>
+    <p class="sec-lead">十六个重点项目：一个机器人日志工具、一个电商运营演示、十个 AI / 全栈项目和四个自动化工具；个人项目与模拟数据均注明边界。</p>
 
 
-    <article class="card has-shot reveal">
+        <article class="card has-shot reveal trade-feature" id="tradepilot" aria-labelledby="trade-title">
+      <div class="card-head"><h3 id="trade-title">贸智销 · 外贸销售工作台</h3><span class="when">2026.12</span></div>
+      <div class="card-inner">
+        <div class="trade-copy">
+          <p class="desc">销售从当天要跟进的客户开始，查阅往来消息、核对车型和价格，再把报价转成合同。签约后，可以在同一份客户台账登记收款和出运进度。</p>
+          <dl class="trade-facts"><dt>销售协作</dt><dd>按负责人分配询盘，重复联系方式在建档时提醒。</dd><dt>报价审批</dt><dd>经理核准折扣和数量，多张报价共用审批额度。</dd></dl>
+          <p class="trade-stack">Node.js · SQLite · 原生 JavaScript</p>
+          <div class="trade-actions"><a class="trade-launch" href="https://tradepilot-demo.onrender.com/" target="_blank" rel="noopener">打开工作台演示 ↗</a><a href="https://github.com/Hyxxt/inmore-tradepilot" target="_blank" rel="noopener">查看源码</a></div>
+          <details class="trade-login"><summary>查看演示账号</summary><p>销售账号 <code>sales</code>，密码 <code>Demo1234!</code>。使用虚构客户数据，首次打开可能需要稍候。</p></details>
+        </div>
+        <figure class="shot"><button class="shot-open" type="button" aria-label="放大贸智销今日跟进截图"><img src="img/tradepilot-workspace.webp" width="1440" height="810" decoding="async" loading="lazy" alt="贸智销今日跟进页，按到期日列出客户、负责人和下一步动作"></button><figcaption class="cap">今日跟进 · 按到期日查看客户与下一步动作</figcaption></figure>
+      </div>
+    </article>
+
+    <article class="card has-shot reveal" id="claims-case">
       <div class="card-head">
         <span class="idx" aria-hidden="true">01</span>
         <h3>理赔通 · 保险理赔 AI Agent</h3>
@@ -1148,7 +1176,7 @@
       </div>
     </article>
 
-    <article class="card has-shot reveal">
+    <article class="card has-shot reveal" id="rag-case">
       <div class="card-head">
         <span class="idx" aria-hidden="true">02</span>
         <h3>RAG 知识库问答</h3>
@@ -1601,7 +1629,7 @@
       </div>
     </article>
 
-    <article class="card has-shot reveal">
+    <article class="card has-shot reveal" id="shanhe-case">
       <div class="card-head">
         <span class="idx" aria-hidden="true">15</span>
         <h3>山河行 · 旅游攻略工作台</h3>
