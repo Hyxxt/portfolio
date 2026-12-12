@@ -1,0 +1,5 @@
+.profit .why{background:#def1cd;color:#173d30;padding:7px 15px;border-radius:30px}.profit .between{gap:6px;flex-wrap:wrap}
+:root{--bg:#f5f6f8;--card:#ffffff;--ink:#1d2026;--dim:#646c76;--a:#196248;--on:#fff;--r:16px;--display:Inter,system-ui,sans-serif;color-scheme:light;--alert:#ac3928;--ok:#217451}
+.returns .mast{background:#13372e;color:#fff;--dim:#ceded5}.returns .navlink:is(.selected,:hover),.returns .account:hover{background:#214d40;color:#d5f9af}.returns .brand strong{font:italic 2.1rem Editorial}.returns .monogram{display:none}.returns .workspace{background:#f6f6f2}.returns .metric b{font-variant-numeric:tabular-nums}.returns .btn{border-radius:22px}.returns .panel{box-shadow:0 4px 12px #22221204}
+
+.returns dialog:has(.whyResult){width:min(1000px,94vw)} .returns .whyResult .scroll{max-height:34vh}

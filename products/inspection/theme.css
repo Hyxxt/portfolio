@@ -1,0 +1,2 @@
+:root{--bg:#f5f6f8;--card:#ffffff;--ink:#1d2026;--dim:#646c76;--a:#4b635d;--on:#fff;--r:2px;--display:Inter,system-ui,sans-serif;color-scheme:light;--alert:#ac3928;--ok:#217451}
+.inspection .mast{background:#f6faf7;border-top:5px solid var(--a)}.inspection .brand strong{font:750 1.5rem Inter}.inspection .metric{border-radius:0;border:0;border-left:3px solid var(--a)}.inspection .metrics{gap:2px}.inspection .panel{border-radius:2px}.inspection .workspace{max-width:1320px}

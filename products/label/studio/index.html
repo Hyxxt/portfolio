@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh-CN" data-deployment="public">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>LabelCare · 门店售后排障</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./app.js"></script>
+<link rel="stylesheet" href="native.css"></head>
+<body>
+  <aside class="sidebar">
+    <div class="brand"><span class="brand-mark" data-icon="printer" aria-hidden="true"></span><div><strong>LabelCare</strong><span>设备售后工作台</span></div></div>
+    <nav aria-label="工作台导航">
+      <button class="nav-button active" data-view="chat" title="智能排障" aria-current="page"><span data-icon="message" aria-hidden="true"></span>智能排障</button>
+      <button class="nav-button" data-view="knowledge" title="设备知识库"><span data-icon="book" aria-hidden="true"></span>设备知识库</button>
+      <button class="nav-button" data-view="evaluation" title="质量评测"><span data-icon="chart" aria-hidden="true"></span>质量评测</button>
+    </nav>
+    <div class="sidebar-footer"><span class="footer-mark" data-icon="store" aria-hidden="true"></span><div><strong>门店运营</strong><span>模拟演示环境</span></div></div>
+  </aside>
+  <main class="main-shell">
+    <div class="topbar">
+      <div class="breadcrumb"><span>售后服务</span><span aria-hidden="true">/</span><strong id="page-name">智能排障</strong></div>
+      <div class="model-badge"><i></i><span id="model-status">检查本地模型</span></div>
+    </div>
+    <div class="content" data-panel="chat">
+      <header class="hero">
+        <div><h1>门店售后排障工作台</h1><p>描述标签打印机故障，获取手册指引。排查未解决时，可生成转人工工单。</p></div>
+        <button id="new-session" class="button new-session"><span data-icon="plus" aria-hidden="true"></span>新建排障</button>
+        <div class="hero-art" aria-hidden="true"><i></i><i></i><i></i></div>
+      </header>
+      <div class="desk-grid">
+        <section class="card chat-card" aria-label="排障对话">
+          <header class="card-heading"><span class="agent-icon" data-icon="spark" aria-hidden="true"></span><div><h2>排障助手</h2><p>标签打印机自助排查</p></div><span class="case-id" id="case-id"></span></header>
+          <div class="conversation" id="conversation" role="log" aria-label="排障消息" aria-live="polite"></div>
+          <div class="chat-input">
+            <div id="quick-actions" class="quick-actions"></div>
+            <form id="report-form" class="composer">
+              <label class="sr-only" for="report">描述设备故障</label>
+              <textarea id="report" rows="1" maxlength="500" placeholder="描述设备故障、型号或指示灯状态…" required></textarea>
+              <button class="button primary send" aria-label="发送报障" title="发送报障"><span data-icon="send" aria-hidden="true"></span><span class="send-label">发送</span></button>
+            </form>
+            <p id="form-note" class="form-note">Enter 发送 · Shift + Enter 换行</p>
+          </div>
+        </section>
+        <aside class="case-column" aria-label="排障进度及记录">
+          <section class="card context-card">
+            <header class="section-heading"><span data-icon="flow" aria-hidden="true"></span><h2>排障进度</h2></header>
+            <ol id="progress-stepper" class="stepper"></ol>
+            <div class="case-details" id="case-details"></div>
+          </section>
+          <section class="card ticket-card" id="ticket-card"></section>
+        </aside>
+      </div>
+    </div>
+    <div class="content secondary-content" data-panel="knowledge" hidden>
+      <header class="page-heading"><h1>设备知识库</h1><p>查阅工作台使用的故障条目、适用型号与厂商手册。</p></header>
+      <div class="toolbar"><div id="knowledge-filters" class="filters" aria-label="筛选设备型号"></div><label class="search"><span data-icon="search" aria-hidden="true"></span><span class="sr-only">搜索手册</span><input id="kb-search" type="search" placeholder="搜索故障、型号或条目编号"></label></div>
+      <div class="knowledge-list" id="knowledge-list" aria-live="polite"></div>
+    </div>
+    <div class="content secondary-content" data-panel="evaluation" hidden>
+      <header class="page-heading"><h1>质量评测</h1><p>同一模型、同一批模拟报障，用预期操作与引用条目核对两版表现。</p></header>
+      <div id="evaluation-results" aria-live="polite"></div>
+    </div>
+  </main>
+  <div id="toast" class="toast" role="status" hidden></div>
+<a class="queueLink" href="../index.html">工单记录</a></body>
+</html>

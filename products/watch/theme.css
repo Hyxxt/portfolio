@@ -1,0 +1,2 @@
+:root{--bg:#1b1c20;--card:#25272c;--ink:#f7f3ed;--dim:#b7b8bd;--a:#ffb663;--on:#121510;--r:2px;--display:Consolas,monospace;color-scheme:dark;--alert:#ffab8e;--ok:#99dfba}
+.watch .workspace{background:linear-gradient(155deg,#302523 0,transparent 48%)}.watch .split{background:#191919}.watch .reader h2{font-family:Consolas,monospace}.watch .diff{background:#111;padding:14px;border-left:2px solid var(--alert)}.watch .diff+.diff{border-color:var(--ok)}

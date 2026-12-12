@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://parcelpilot-ls02.onrender.com/sitemap.xml

@@ -1,0 +1,2 @@
+:root{--bg:#101212;--card:#191c1c;--ink:#f0f3eb;--dim:#a3afa6;--a:#c9ff64;--on:#121510;--r:0px;--display:Consolas,monospace;color-scheme:dark;--alert:#ffab8e;--ok:#99dfba}
+.robot .workspace{background-image:radial-gradient(#ffffff0a 1px,transparent 1px);background-size:18px 18px}.robot .robotPath{background:#151618;border-style:dashed}.robot td{font-family:Consolas,monospace}.robot .metric{border:0;border-bottom:2px solid var(--a)}

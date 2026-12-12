@@ -1,0 +1,11 @@
+@font-face{font-family:Inter;font-weight:100 900;src:url(../../../inter.woff2)}
+body{padding-bottom:56px}a.queueLink{position:fixed;bottom:14px;right:18px;z-index:25;display:inline-flex;gap:16px;align-items:center;text-decoration:none;font:600 13px Inter,system-ui;color:var(--qlfg);background:var(--ql);box-shadow:0 6px 18px #10081220;padding:12px 19px;border-radius:var(--qr);border:1px solid #ffffff36}
+.queueLink:after{content:"↗";font-size:16px}button,a.queueLink{transition:filter .23s,transform .18s}button:hover:not(:disabled),a.queueLink:hover{filter:brightness(1.09)}button:active:not(:disabled),a.queueLink:active{transform:translateY(2px);box-shadow:0 0 20px var(--ql)}
+@media(max-width:760px){a.queueLink{right:10px;bottom:8px;padding:8px 13px;font-size:12px}}
+@media print{a.queueLink{display:none}}
+:root{--ql:#252626;--qlfg:#ffbd68;--qr:4px;--green:#9a400d;--green-dark:#7d320c;--line:#d6d2cc;background:#eae9e6;color:#272622}
+.bar{background:#1d1e1e;color:white;border:none}.bar nav a{color:#eee}.brand-icon{background:#c86225}.hero{border-radius:4px;background:linear-gradient(105deg,#1c1d1e 28%,#191c1dbb 50%,#15141240),url(../photo.webp) center 52% /cover;min-height:260px;border-bottom:3px solid #e78337}
+.hero-text:before{content:'BAG DOCTOR   /   ROS1   •   SIGNAL LAB';font:600 11px monospace;letter-spacing:3px;color:#ffb075;display:block;margin-bottom:14px}
+.hero .hero-graphic{opacity:.86;background:none}.hero-graphic .wave{background:linear-gradient(#ffb255,#ff762936);border-radius:1px;width:5px}
+.panel,.file-card,.button{border-radius:4px}.panel{box-shadow:none;border-color:var(--line)}.file-card{background:#faf9f6;border-style:dashed}.panel h2{letter-spacing:.04em}.hero .button{background:#f9aa51;color:#221d18;border:0}
+@media(max-width:760px){.hero{background-position:70% center}.hero-text:before{letter-spacing:1px}.bar .brand{color:#fff}}

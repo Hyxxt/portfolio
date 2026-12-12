@@ -1,0 +1,2 @@
+:root{--bg:#101212;--card:#191c1c;--ink:#f0f3eb;--dim:#a3afa6;--a:#82d3a8;--on:#121510;--r:10px;--display:Inter,system-ui,sans-serif;color-scheme:dark;--alert:#ffab8e;--ok:#99dfba}
+.collect .mast{background:transparent}.collect textarea{min-height:220px;font-family:Consolas,monospace;line-height:1.75}.collect .panel{border-top:3px solid var(--a)}.collect .panel:nth-child(2){background:transparent;border-style:dashed}.collect .monogram{border-radius:0}

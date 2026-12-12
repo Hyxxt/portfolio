@@ -1,0 +1,2 @@
+:root{--bg:#eeefe7;--card:#fafbf4;--ink:#222d1c;--dim:#646f55;--a:#476332;--on:#fff;--r:22px;--display:Inter,system-ui,sans-serif;color-scheme:light;--alert:#ac3928;--ok:#217451}
+.label .mast{background:#213c30;--dim:#e0ead6;color:#fff}.label .navlink:is(:hover,.selected),.label .account:hover{background:#d5ebae;color:#213c30}.label .monogram{background:#d5ebae;color:#213c30;border-radius:50%}

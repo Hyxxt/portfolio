@@ -1,0 +1,11 @@
+@font-face{font-family:Inter;font-weight:100 900;src:url(../../../inter.woff2)}
+body{padding-bottom:56px}a.queueLink{position:fixed;bottom:14px;right:18px;z-index:25;display:inline-flex;gap:16px;align-items:center;text-decoration:none;font:600 13px Inter,system-ui;color:var(--qlfg);background:var(--ql);box-shadow:0 6px 18px #10081220;padding:12px 19px;border-radius:var(--qr);border:1px solid #ffffff36}
+.queueLink:after{content:"↗";font-size:16px}button,a.queueLink{transition:filter .23s,transform .18s}button:hover:not(:disabled),a.queueLink:hover{filter:brightness(1.09)}button:active:not(:disabled),a.queueLink:active{transform:translateY(2px);box-shadow:0 0 20px var(--ql)}
+@media(max-width:760px){a.queueLink{right:10px;bottom:8px;padding:8px 13px;font-size:12px}}
+@media print{a.queueLink{display:none}}
+:root{--ql:#452344;--qlfg:#ffe9fa;--qr:10px}.public-app{--u-blue:#843764;--u-ink:#2e2029;background:#f6f2f4;min-height:100vh}
+.public-app .u-header{background:#301e2c;border:0;color:white}.u-header :is(a,button,.u-brand,.u-brand span,.u-brand b){color:#f3deee!important}.u-header .local-badge,.u-header .local-badge *{color:#41213b!important}.public-app .u-hero{margin:24px 0 12px;padding:38px clamp(16px,3vw,46px);background:radial-gradient(ellipse at right top,#87406300,#34192d 78%),repeating-linear-gradient(90deg,#ffffff0a 0 1px,transparent 1px 42px),repeating-linear-gradient(#ffffff09 0 1px,transparent 1px 42px),#7e4261;color:white;border-radius:18px;overflow:hidden}
+.public-app .u-hero h1{color:#fff;letter-spacing:-.045em}.public-app .u-hero h1 *,.public-app .u-hero .u-eyebrow{color:#ffce97}.public-app .u-hero p,.public-app .u-hero .hero-benefits,.public-app .hero-benefits span{color:#efdfea}.public-app .hero-benefits svg{color:#ffcc94}
+.public-app .hero-visual{color:#4b2641}.public-app .hero-visual .paper{box-shadow:0 25px 40px #190c2352}.public-app .compare-orbit{color:#793758;border-color:#ffe9d4;background:#ffe1c2}
+.public-app .u-hero .hero-visual>div:last-child:not(.paper){color:#ffe8ef}.public-main>section:not(.u-hero){box-shadow:0 14px 30px #301d2806}
+@media(max-width:700px){.public-app .u-hero{margin-top:10px;padding:24px 16px}}

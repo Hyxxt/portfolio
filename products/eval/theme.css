@@ -1,0 +1,2 @@
+:root{--bg:#101212;--card:#191c1c;--ink:#f0f3eb;--dim:#a3afa6;--a:#d2ec77;--on:#121510;--r:2px;--display:Consolas,monospace;color-scheme:dark;--alert:#ffab8e;--ok:#99dfba}
+.eval .mast{background:#101010;border-bottom:1px solid var(--a)}.eval .brand strong,.eval .metric b{font-family:Consolas,monospace}.eval .metrics .metric{background:linear-gradient(110deg,#222321,#181919);border-radius:0;border:0}.eval .metrics .metric:nth-child(2){border-bottom:2px solid var(--a)}.eval .panel{background:#111;border:0}.eval .meter{border-radius:0}

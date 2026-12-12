@@ -1,0 +1,4 @@
+:root{--bg:#1b1c20;--card:#25272c;--ink:#f7f3ed;--dim:#b7b8bd;--a:#ffc34f;--on:#121510;--r:2px;--display:Consolas,monospace;color-scheme:dark;--alert:#ffab8e;--ok:#99dfba}
+.quality .mast{background:#151617;border-right:1px solid #343434}.quality .monogram{border-radius:0}.quality .metrics .metric{background:#282928;border:0;border-left:4px solid #ffbe43}.quality .reader{background:#202121}.quality .samples{gap:4px}.quality .navlink.selected{color:#191919;background:#ffbf43}
+
+.quality dialog:has(.scroll){width:min(980px,94vw)}

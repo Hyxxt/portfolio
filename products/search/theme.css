@@ -1,0 +1,2 @@
+:root{--bg:#f5f6f8;--card:#ffffff;--ink:#1d2026;--dim:#646c76;--a:#b14d11;--on:#fff;--r:5px;--display:Inter,system-ui,sans-serif;color-scheme:light;--alert:#ac3928;--ok:#217451}
+.search .mast{background:#29251e;--dim:#ddd8d0;color:#fff}.search .navlink:is(.selected,:hover),.search .account:hover{color:#fee7be;background:#624324}.search .metrics>.metric:last-child{background:#ffebcf}.search .metric{border:0;border-radius:0}.search .topline h1{font-size:1.8rem}

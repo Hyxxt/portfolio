@@ -1,0 +1,2 @@
+:root{--bg:#1b1c20;--card:#25272c;--ink:#f7f3ed;--dim:#b7b8bd;--a:#ff9144;--on:#121510;--r:3px;--display:Inter,system-ui,sans-serif;color-scheme:dark;--alert:#ffab8e;--ok:#99dfba}
+.qms .mast{background:#191716}.qms .monogram{clip-path:polygon(23% 0,77% 0,100% 23%,100% 77%,77% 100%,23% 100%,0 77%,0 23%)}.qms .lane{background:transparent;border:1px solid var(--border);border-radius:0}.qms .lane .selectCard{border-left:3px solid var(--a)}.qms .hazard{border-left:6px solid #eb7838}

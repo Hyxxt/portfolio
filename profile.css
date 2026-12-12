@@ -1,0 +1,51 @@
+body{--edge:#fff2}
+.eyebrow{font-size:.94rem;letter-spacing:.08em}
+.actions .git{padding:10px 12px}
+.lead h1{font-family:Song,STSong,SimSun,serif}
+.lead h2{letter-spacing:.015em}
+.heading{flex-wrap:wrap}
+#work{padding-bottom:35px}
+#work .heading{margin-bottom:16px}
+.featureStory{display:grid;grid-template-columns:1.42fr 1fr;gap:6.4%;align-items:center;padding:clamp(34px,4.2vw,65px) 0;border-bottom:1px solid var(--edge)}
+.featureStory:last-child{border:0}
+.featureStory:nth-child(2){grid-template-columns:1fr 1.42fr}
+.featureStory:nth-child(2) .tape{order:2}
+.film{aspect-ratio:16/10;display:block;object-fit:contain;width:100%;border-radius:9px;background:#1d1d1b;box-shadow:0 24px 55px #0004,0 0 0 1px #ffffff20}
+.tape,.brief{min-width:0}
+.legend,.imprint,.morelinks,.timelineRow{display:flex;gap:20px;align-items:center}
+.legend{font-size:.875rem;justify-content:space-between;color:var(--dim);padding-top:12px}
+.imprint em,.caseLead em{font:italic 2.25rem/1.2 Instrument,Georgia,serif;color:var(--gold)}
+.imprint span{font-size:.9rem;color:var(--dim);padding-left:20px;border-left:1px solid #ffffff40}
+.brief h3,#experience h3{font:600 clamp(1.45rem,2.05vw,2.1rem)/1.45 Song,STSong,serif;margin:13px 0}
+.brief p,.studyNotes p,.limit,.scope,.profile details p,.timelineRow p{line-height:1.88;color:#cfccc6}
+.stackline{display:block;margin:12px 0 26px;font-size:.9rem;color:#c6ab84}
+.brief .btn{padding:10px 21px;min-height:42px}
+.movieBtn{color:var(--gold)}
+.profile details{color:var(--dim);margin:15px 0 28px}
+.profile summary{color:var(--gold)}
+.profile details p{margin-top:14px}
+.period{font-size:.94rem;color:var(--gold)}
+#experience{align-self:start;border-left:1px solid #e4c08844;padding-left:9%}
+.timelineRow{align-items:baseline;border-top:1px solid var(--edge);padding:15px 0}
+.timelineRow b{flex:none;color:var(--gold)}
+.specialItem,.spotlight{display:flex;align-items:center;gap:32px}
+.specialItem{padding:21px 0;border-top:1px solid var(--edge);justify-content:space-between}
+.spotlight{flex:1}
+.spotlight img{width:clamp(118px,12vw,185px);aspect-ratio:1.91;object-fit:cover;border-radius:6px}
+.spotCopy h3{font-weight:550;font-size:1.17rem}
+.spotCopy p{margin-top:4px;font-size:1rem;color:var(--dim)}
+.morelinks a{color:var(--gold);white-space:nowrap}
+.morelinks a:hover,.profile a:hover,.movieBtn:hover,.git:hover{text-decoration:underline;text-underline-offset:5px}
+.scope{margin:-8px 0 24px;max-width:56em}
+.caseLead{margin-top:35px}.caseLead h1{font:600 clamp(2rem,3.6vw,3.7rem)/1.45 Song,serif;margin:10px 0}
+.caseLead p{font-size:1.2rem;color:#d9d4cb;margin-bottom:22px}
+.sequence{margin:42px 0;display:flex;gap:24px;flex-wrap:wrap;border-block:1px solid var(--edge);padding:21px 0;color:var(--gold)}
+.sequence span+span:before{content:'/';margin-right:24px;color:#a5835c}
+.studyGrid{display:grid;grid-template-columns:1.26fr 1fr;align-items:start;gap:6%}
+.studyGrid>*{min-width:0}.studyNotes h2{font:600 1.4rem/1.5 Song,serif;margin:19px 0 8px}
+.studyGrid .still{position:sticky;top:108px}.still p{margin-top:13px;color:var(--dim)}
+.still p:first-of-type{font-size:.9rem;color:var(--gold)}
+@media(max-width:1030px){.bar nav{gap:19px}.featureStory,.featureStory:nth-child(2){gap:4%;grid-template-columns:1.1fr 1fr}.featureStory:nth-child(2){grid-template-columns:1fr 1.1fr}.brief .btn{padding:9px 16px}.studyGrid{gap:4%}.specialItem,.spotlight{gap:18px}}
+@media(max-width:810px){.featureStory,.featureStory:nth-child(2),.studyGrid{grid-template-columns:minmax(0,1fr);gap:28px}.featureStory .tape{order:2}.studyGrid .still{position:static}.specialItem{align-items:flex-start;flex-direction:column;gap:8px}.spotlight img{width:116px;aspect-ratio:1}.morelinks{margin-left:134px}#experience{padding:0;border:0}.eyebrow{font-size:.85rem}.brief h3{margin:6px 0 12px}.stackline{margin-bottom:16px}.heading{gap:10px}.heading em{display:none}.sequence{gap:8px 15px}.sequence span+span:before{margin-right:15px}.caseLead{margin-top:19px}.featureStory{padding:32px 0}#work .heading{margin-bottom:0}}
+@media(max-width:540px){.lead .intro br{display:none}.eyebrow{letter-spacing:0;gap:6px}.eyebrow:before{width:20px}.lead .actions{gap:9px}.lead .actions .btn{padding:9px 16px}.actions .git{padding-inline:5px}.lead h2{font-size:1.06rem}.spotlight{align-items:flex-start}.spotlight img{width:81px}.spotCopy h3{font-size:1.04rem}.morelinks{margin-left:99px}.caseLead .actions a{padding:9px 15px}.crumb .browse{gap:14px}.imprint em{font-size:2.1rem;display:block!important}}
+#features{display:block}

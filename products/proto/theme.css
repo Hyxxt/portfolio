@@ -1,0 +1,2 @@
+:root{--bg:#101212;--card:#191c1c;--ink:#f0f3eb;--dim:#a3afa6;--a:#a3de89;--on:#121510;--r:13px;--display:Consolas,monospace;color-scheme:dark;--alert:#ffab8e;--ok:#99dfba}
+.proto .mast{background:#181a17}.proto .monogram{border-radius:10px}.proto .workspace{background:radial-gradient(ellipse at 80% 0,#fcff8110,transparent 55%)}.proto .cols>.panel:first-child{background:#1e221e}.proto .sim{border-top:1px dashed var(--a);padding-top:20px}

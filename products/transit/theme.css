@@ -1,0 +1,2 @@
+:root{--bg:#101212;--card:#191c1c;--ink:#f0f3eb;--dim:#a3afa6;--a:#a8ef75;--on:#121510;--r:6px;--display:Consolas,monospace;color-scheme:dark;--alert:#ffab8e;--ok:#99dfba}
+.transit .mast{background:#171918}.transit .workspace{background-image:linear-gradient(#ffffff05 1px,transparent 1px),linear-gradient(90deg,#ffffff05 1px,transparent 1px);background-size:38px 38px}.transit .routeButton{background:#161918}.transit .metric{border:0;border-bottom:2px solid var(--a);border-radius:0}.transit .trackLine{font-family:Consolas,monospace}
